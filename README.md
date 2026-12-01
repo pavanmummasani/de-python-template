@@ -39,7 +39,6 @@ de-python-template/
 │   ├── workflows/
 │   │   ├── secrets.yml               # TruffleHog secret scan of every push and pull request
 │   │   └── template-ci.yml           # Self-test: generate sample per Python version, run all checks
-│   ├── dependabot.yml                # Action and hook updates for this repo and the template
 │   └── zizmor.yml                    # Workflow security audit settings
 ├── docs/
 │   └── decisions/                    # Decision records for the template design
@@ -317,6 +316,7 @@ Copier applies a three-way merge and marks any conflicts inline for review.
 | 0007 | [Lint Markdown structure and prose](docs/decisions/0007-markdown-and-prose-linting.md)                   |
 | 0008 | [Force LF line endings](docs/decisions/0008-force-lf-line-endings.md)                                    |
 | 0009 | [Layered secret scanning](docs/decisions/0009-layered-secret-scanning.md)                                |
+| 0010 | [No Dependabot version updates in the template repo](docs/decisions/0010-no-dependabot-in-template-repo.md) |
 
 ## Troubleshooting
 
@@ -355,8 +355,9 @@ Copier applies a three-way merge and marks any conflicts inline for review.
   no longer exists and the scan errors. Start a new run with
   **Actions → Secret scan → Run workflow**; "Re-run jobs" reuses the
   missing commit and fails again.
-- When Dependabot bumps the TruffleHog action, set the `version:` line in
-  `secrets.yml` to the same number in that pull request.
+- "TruffleHog action is vX but version: is Y": Dependabot bumped only the
+  action tag. Set the `version:` line in `secrets.yml` to the same number
+  in that pull request.
 
 #### Coverage below 80%
 
@@ -443,6 +444,9 @@ generates:
 - Every change adds a line under `[Unreleased]` in `CHANGELOG.md`.
 - Releases are tagged with semantic versions so generated projects can
   update with `copier update`.
+- This repo has no Dependabot version updates (decision record 0010).
+  Refresh action and hook pins by hand when a release needs it, in both
+  `.github/` and `template/`.
 
 ## License
 
