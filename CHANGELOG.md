@@ -8,6 +8,28 @@ Generated projects receive these changes with `uvx copier update`.
 
 ## [Unreleased]
 
+## [0.2.5] - 2026-12-01
+
+### Added
+
+- The secret scan fails when the TruffleHog action tag and the scanner
+  `version:` differ, so a Dependabot pull request that bumps only the tag
+  goes red.
+
+### Changed
+
+- Generated CI uses `astral-sh/setup-uv` v10.4.0 and TruffleHog v3.99.9.
+- Pre-commit hooks in generated projects (shipped in 0.2.4, not listed
+  there): ruff-pre-commit v0.17.5, pymarkdown v0.9.42.
+- This repo only: no Dependabot version updates; pins are refreshed by hand
+  at release. Generated projects keep their own Dependabot. See decision
+  record 0010.
+
+### Fixed
+
+- This repo only: the secret scan ran the TruffleHog v3.99.9 action with
+  scanner `version: 3.99.8`. Both are now 3.99.9.
+
 ## [0.2.4] - 2026-12-01
 
 ### Fixed
@@ -126,7 +148,8 @@ uvx copier update --defaults
 - Template self-test workflow for each Python version.
 - Decision records 0001 to 0007.
 
-[Unreleased]: https://github.com/pavanmummasani/de-python-template/compare/v0.2.4...HEAD
+[Unreleased]: https://github.com/pavanmummasani/de-python-template/compare/v0.2.5...HEAD
+[0.2.5]: https://github.com/pavanmummasani/de-python-template/compare/v0.2.4...v0.2.5
 [0.2.4]: https://github.com/pavanmummasani/de-python-template/compare/v0.2.3...v0.2.4
 [0.2.3]: https://github.com/pavanmummasani/de-python-template/compare/v0.2.2...v0.2.3
 [0.2.2]: https://github.com/pavanmummasani/de-python-template/compare/v0.2.1...v0.2.2

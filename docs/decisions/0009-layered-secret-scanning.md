@@ -18,7 +18,8 @@ not added: it overlaps with detect-secrets.
 (keyed by commit), so no push scan is cancelled or dropped; a newer commit
 on a pull request cancels the older PR scan, which the new run covers. The action tag and the scanner
 `version:` input are pinned to the same release; Dependabot bumps only the
-tag, so its pull request must also update `version:`. Branch protection
+tag, so its pull request must also update `version:`. Since 0.2.5 a step in
+`secrets.yml` fails the scan when the two differ. Branch protection
 blocks force-pushes to `main`; after a deliberate history rewrite, start a
 new run with "Run workflow" (re-running the old run reuses the missing
 commit). The TruffleHog pre-commit hook is not used because it needs a
