@@ -8,6 +8,29 @@ Generated projects receive these changes with `uvx copier update`.
 
 ## [Unreleased]
 
+## [0.2.6] - 2026-12-11
+
+### Security
+
+- Generated pytest no longer runs with `--showlocals`. A failing test could
+  print local variables, such as API tokens, into public CI logs. Pass `-l`
+  locally when you need locals.
+
+### Fixed
+
+- `APP_ENV` is case-insensitive, like `LOG_LEVEL`: `APP_ENV=PROD` loads as
+  `prod` instead of raising `ConfigError`.
+- The settings test fixture removes env variables in any case. On Linux a
+  lowercase `app_env` in the shell leaked into `test_defaults`.
+
+### Changed
+
+- Generated projects and this repo: TruffleHog v3.100.1, `astral-sh/setup-uv`
+  v10.4.2, ruff-pre-commit v0.17.6, check-jsonschema 0.40.0, zizmor v1.33.1.
+  Dependabot still bumps only the TruffleHog action tag, so after each new
+  TruffleHog release set `version:` to match by hand.
+- Generated pytest leaves out `--showlocals` (decision record 0011).
+
 ## [0.2.5] - 2026-12-01
 
 ### Added
@@ -148,7 +171,8 @@ uvx copier update --defaults
 - Template self-test workflow for each Python version.
 - Decision records 0001 to 0007.
 
-[Unreleased]: https://github.com/pavanmummasani/de-python-template/compare/v0.2.5...HEAD
+[Unreleased]: https://github.com/pavanmummasani/de-python-template/compare/v0.2.6...HEAD
+[0.2.6]: https://github.com/pavanmummasani/de-python-template/compare/v0.2.5...v0.2.6
 [0.2.5]: https://github.com/pavanmummasani/de-python-template/compare/v0.2.4...v0.2.5
 [0.2.4]: https://github.com/pavanmummasani/de-python-template/compare/v0.2.3...v0.2.4
 [0.2.3]: https://github.com/pavanmummasani/de-python-template/compare/v0.2.2...v0.2.3

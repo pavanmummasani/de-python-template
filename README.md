@@ -182,7 +182,7 @@ Answers are saved in the project's `.copier-answers.yml` and reused by
 ### Application Settings (`.env`)
 
 `config.py` reads settings from environment variables first, then `.env`.
-Names are case-insensitive. Invalid or missing values raise `ConfigError` at
+Names and the `APP_ENV`/`LOG_LEVEL` values are case-insensitive. Invalid or missing values raise `ConfigError` at
 startup.
 
 ```dotenv
@@ -317,6 +317,7 @@ Copier applies a three-way merge and marks any conflicts inline for review.
 | 0008 | [Force LF line endings](docs/decisions/0008-force-lf-line-endings.md)                                    |
 | 0009 | [Layered secret scanning](docs/decisions/0009-layered-secret-scanning.md)                                |
 | 0010 | [No Dependabot version updates in the template repo](docs/decisions/0010-no-dependabot-in-template-repo.md) |
+| 0011 | [No `--showlocals` in generated pytest options](docs/decisions/0011-no-showlocals.md) |
 
 ## Troubleshooting
 
